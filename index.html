@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momento Dulce | Sabores del Horno Cada Día</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER & NAVEGACIÓN -->
+    <header>
+        <div class="header-container">
+            <a href="#inicio" class="logo-header">
+                <img src="imagenes/imglogo.png" alt="Logo Momento Dulce" class="logo-header-img">
+                <span>MOMENTO <span>DULCE</span></span>
+            </a>
+
+            <div class="search-bar">
+                <button type="button" class="btn-lupa" onclick="ejecutarBusqueda()" aria-label="Buscar producto" title="Buscar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <input type="text" id="buscadorProductos" placeholder="Buscar panes o dulces..." onkeyup="filtrarProductos(event)">
+                <button type="button" id="btnLimpiarBusqueda" class="btn-limpiar-busqueda" onclick="limpiarBusqueda()" aria-label="Limpiar búsqueda" title="Limpiar" style="display: none;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav>
+                <a href="#inicio"><i class="fa-solid fa-house"></i> Inicio</a>
+                <a href="#productos"><i class="fa-solid fa-bread-slice"></i> Productos</a>
+                <a href="#eventos"><i class="fa-solid fa-gift"></i> Sorteo</a>
+                <a href="#pedidos"><i class="fa-solid fa-basket-shopping"></i> Encargos</a>
+                <a href="#opiniones"><i class="fa-solid fa-comments"></i> Opiniones</a>
+                <a href="#empresa"><i class="fa-solid fa-users"></i> Nosotros</a>
+                <a href="#contacto"><i class="fa-solid fa-location-dot"></i> Contacto</a>
+
+                <button type="button" class="btn-carrito-header" onclick="toggleCarrito()" aria-label="Abrir canasta">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="contadorCarrito">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PORTADA / HERO -->
+    <section id="inicio" class="inicio">
+        <button type="button" id="btnAudio" class="btn-audio-hero" onclick="toggleAmbiente()">
+            <i id="iconoAudio" class="fa-solid fa-fire-flame-curved"></i> Ambiente de Horno: Off
+        </button>
+
+        <div class="hero-media-background">
+            <img src="imagenes/portada-panaderia.jpg" alt="Panes artesanales recién horneados en Momento Dulce" class="hero-bg-img">
+            <div class="hero-warm-scene" id="heroEscena">
+                <div class="warm-glow glow-1"></div>
+                <div class="warm-glow glow-2"></div>
+            </div>
+            <div class="hero-overlay"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="logo-hero-container">
+                <img src="imagenes/imglogo.png" alt="Logo Momento Dulce" class="logo-hero-img">
+            </div>
+
+            <div class="badge-hero"><i class="fa-solid fa-wheat-awn"></i> Panadería y Repostería Artesanal</div>
+            <h1>MOMENTO <span>DULCE</span></h1>
+            <p class="tagline">SABORES DEL HORNO CADA DÍA</p>
+            <h2>Pan recién horneado, masas tiernas y postres hechos con cariño</h2>
+
+            <div class="hero-buttons">
+                <a href="#productos" class="boton-hero primary"><i class="fa-solid fa-store"></i> EXPLORAR PRODUCTOS</a>
+                <a href="#eventos" class="boton-hero secondary"><i class="fa-solid fa-gift"></i> SORTEO CANASTA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PRODUCTOS CON FILTRO DE CATEGORÍAS -->
+    <section id="productos" class="seccion-productos">
+        <div class="section-header">
+            <h2 class="titulo"><i class="fa-solid fa-bread-slice"></i> Productos del Día</h2>
+            <p class="subtitulo">Filtra por categoría, despliega la ficha completa con "Ver más" o agrega directo a tu canasta.</p>
+        </div>
+
+        <div class="filtros-categoria">
+            <button type="button" class="btn-filtro active" onclick="filtrarCategoria('todos', this)"><i class="fa-solid fa-border-all"></i> Todos</button>
+            <button type="button" class="btn-filtro" onclick="filtrarCategoria('panaderia', this)"><i class="fa-solid fa-bread-slice"></i> Panadería</button>
+            <button type="button" class="btn-filtro" onclick="filtrarCategoria('pasteleria', this)"><i class="fa-solid fa-cake-candles"></i> Pastelería</button>
+            <button type="button" class="btn-filtro" onclick="filtrarCategoria('combos', this)"><i class="fa-solid fa-mug-hot"></i> Combos & Cafetería</button>
+        </div>
+
+        <div class="productos-grid" id="contenedorProductos">
+
+            <!-- PRODUCTO 1 -->
+            <div class="tarjeta" data-nombre="pan de masa madre artesanal rustico" data-categoria="panaderia">
+                <div class="tarjeta-img-container">
+                    <img src="imagenes/masa-madre.jpg" alt="Pan de Masa Madre artesanal" class="tarjeta-img">
+                    <span class="badge-tag">Recién Horneado</span>
+                </div>
+                <div class="tarjeta-body">
+                    <h3>Pan de Masa Madre</h3>
+                    <p class="descripcion descripcion-corta">Fermentación lenta natural de 24 horas que logra una corteza crujiente y miga aireada. Elaborado únicamente con harina de trigo seleccionada, agua filtrada, masa madre activa y sal marina, sin levaduras industriales ni conservantes. Peso aprox.: 650 g. Ideal para tostadas o acompañar quesos.</p>
+                    <button type="button" class="btn-ver-mas" onclick="toggleDescripcion(this)">Ver más</button>
+                    <div class="nota-preparacion">
+                        <i class="fa-solid fa-clock"></i> Horneo matutino: 07:00 y 16:30
+                    </div>
+                </div>
+                <div class="tarjeta-footer">
+                    <div class="precio">28 <span>Bs.</span></div>
+                    <button type="button" class="btn-comprar" onclick="agregarAlCarrito('Pan de Masa Madre', 28)">
+                        <i class="fa-solid fa-cart-plus"></i> Agregar
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCTO 2 -->
+            <div class="tarjeta" data-nombre="croissants de mantequilla hojaldre" data-categoria="panaderia pasteleria">
+                <div class="tarjeta-img-container">
+                    <img src="imagenes/croissants.jpg" alt="Croissants de Mantequilla hojaldrados" class="tarjeta-img">
+                    <span class="badge-tag">Favorito</span>
+                </div>
+                <div class="tarjeta-body">
+                    <h3>Croissants de Mantequilla</h3>
+                    <p class="descripcion descripcion-corta">Capas delicadas de masa hojaldrada laminadas en frío con mantequilla pura para lograr un dorado uniforme y centro tierno. Presentación en caja de 4 unidades recién horneadas; puedes pedirlos clásicos o con relleno ligero de miel y almendras tostadas.</p>
+                    <button type="button" class="btn-ver-mas" onclick="toggleDescripcion(this)">Ver más</button>
+                    <div class="nota-preparacion">
+                        <i class="fa-solid fa-tag"></i> Caja de 4 unidades
+                    </div>
+                </div>
+                <div class="tarjeta-footer">
+                    <div class="precio">32 <span>Bs.</span></div>
+                    <button type="button" class="btn-comprar" onclick="agregarAlCarrito('Croissants de Mantequilla', 32)">
+                        <i class="fa-solid fa-cart-plus"></i> Agregar
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCTO 3 -->
+            <div class="tarjeta" data-nombre="torta tres leches vainilla canela" data-categoria="pasteleria">
+                <div class="tarjeta-img-container">
+                    <img src="imagenes/tres-leches.jpg" alt="Torta Tres Leches Artesanal" class="tarjeta-img">
+                    <span class="badge-tag">Clásico</span>
+                </div>
+                <div class="tarjeta-body">
+                    <h3>Torta Tres Leches Artesanal</h3>
+                    <p class="descripcion descripcion-corta">Bizcochuelo esponjoso de vainilla bañado durante 12 horas en nuestra mezcla equilibrada de tres leches con infusión de canela en rama. Coronado con crema batida suave y un toque de canela espolvoreada. Presentación: molde mediano de 6 a 8 porciones.</p>
+                    <button type="button" class="btn-ver-mas" onclick="toggleDescripcion(this)">Ver más</button>
+                    <div class="nota-preparacion">
+                        <i class="fa-solid fa-utensils"></i> Rinde 6 a 8 porciones
+                    </div>
+                </div>
+                <div class="tarjeta-footer">
+                    <div class="precio">45 <span>Bs.</span></div>
+                    <button type="button" class="btn-comprar" onclick="agregarAlCarrito('Torta Tres Leches Artesanal', 45)">
+                        <i class="fa-solid fa-cart-plus"></i> Agregar
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCTO 4 -->
+            <div class="tarjeta" data-nombre="rollos de canela glaseado miel" data-categoria="pasteleria">
+                <div class="tarjeta-img-container">
+                    <img src="imagenes/rollos-canela.jpg" alt="Rollos de Canela glaseados" class="tarjeta-img">
+                </div>
+                <div class="tarjeta-body">
+                    <h3>Rollos de Canela</h3>
+                    <p class="descripcion descripcion-corta">Espirales de masa brioche suave rellenos de azúcar rubia, mantequilla aromatizada y canela molida, terminados con glaseado tibio de vainilla y miel. Incluye 3 rollos grandes empacados en caja térmica para conservar su suavidad.</p>
+                    <button type="button" class="btn-ver-mas" onclick="toggleDescripcion(this)">Ver más</button>
+                    <div class="nota-preparacion">
+                        <i class="fa-solid fa-fire-flame-curved"></i> Caja de 3 rollos grandes
+                    </div>
+                </div>
+                <div class="tarjeta-footer">
+                    <div class="precio">24 <span>Bs.</span></div>
+                    <button type="button" class="btn-comprar" onclick="agregarAlCarrito('Rollos de Canela', 24)">
+                        <i class="fa-solid fa-cart-plus"></i> Agregar
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCTO 5 -->
+            <div class="tarjeta" data-nombre="pan integral semillas girasol linaza" data-categoria="panaderia">
+                <div class="tarjeta-img-container">
+                    <img src="imagenes/pan-integral.jpg" alt="Pan Integral con Semillas" class="tarjeta-img">
+                </div>
+                <div class="tarjeta-body">
+                    <h3>Pan Integral con Semillas</h3>
+                    <p class="descripcion descripcion-corta">Elaborado con harina integral molida en piedra, avena en hojuelas y semillas tostadas de girasol, sésamo y linaza. Aporta fibra natural, saciedad y un sabor equilibrado que se mantiene fresco hasta 4 días bien guardado.</p>
+                    <button type="button" class="btn-ver-mas" onclick="toggleDescripcion(this)">Ver más</button>
+                    <div class="nota-preparacion">
+                        <i class="fa-solid fa-check"></i> Molde rebanado de 600 g
+                    </div>
+                </div>
+                <div class="tarjeta-footer">
+                    <div class="precio">26 <span>Bs.</span></div>
+                    <button type="button" class="btn-comprar" onclick="agregarAlCarrito('Pan Integral con Semillas', 26)">
+                        <i class="fa-solid fa-cart-plus"></i> Agregar
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCTO 6 -->
+            <div class="tarjeta" data-nombre="combo desayuno mañanero cafe pan" data-categoria="combos">
+                <div class="tarjeta-img-container">
+                    <img src="imagenes/combo-desayuno.jpg" alt="Combo Desayuno Momento Dulce" class="tarjeta-img">
+                    <span class="badge-tag">Ahorro</span>
+                </div>
+                <div class="tarjeta-body">
+                    <h3>Combo Desayuno Momento Dulce</h3>
+                    <p class="descripcion descripcion-corta">Pensado para compartir en la mañana o la merienda: incluye 2 croissants de mantequilla, 2 panes artesanales tibios, porción de mermelada casera de durazno y 2 cafés de altura o infusiones de la casa.</p>
+                    <button type="button" class="btn-ver-mas" onclick="toggleDescripcion(this)">Ver más</button>
+                    <div class="nota-preparacion">
+                        <i class="fa-solid fa-sun"></i> Para 2 personas · Todo el día
+                    </div>
+                </div>
+                <div class="tarjeta-footer">
+                    <div class="precio">55 <span>Bs.</span></div>
+                    <button type="button" class="btn-comprar" onclick="agregarAlCarrito('Combo Desayuno Momento Dulce', 55)">
+                        <i class="fa-solid fa-cart-plus"></i> Agregar
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="sinResultados" class="sin-resultados" style="display: none;">
+            <i class="fa-solid fa-cookie-bite"></i>
+            <p id="textoSinResultados">No encontramos productos con ese término.</p>
+            <button type="button" class="btn-restaurar-busqueda" onclick="limpiarBusqueda()">
+                <i class="fa-solid fa-rotate-left"></i> Ver todos los productos
+            </button>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SORTEO / EVENTO DE LA PANADERÍA -->
+    <section id="eventos" class="seccion-eventos">
+        <div class="section-header">
+            <h2 class="titulo"><i class="fa-solid fa-gift"></i> Sorteos y Degustaciones</h2>
+            <p class="subtitulo">Participa en nuestras actividades semanales y llévate una canasta recién horneada.</p>
+        </div>
+
+        <div class="evento-destacado">
+            <div class="evento-visual">
+                <img src="imagenes/canasta-sorteo.jpg" alt="Canasta familiar de panes artesanales del sorteo" class="evento-img">
+                <div class="evento-img-caption">
+                    <span>Canasta Familiar del Horno</span>
+                </div>
+                <span class="evento-badge"><i class="fa-solid fa-crown"></i> SORTEO SEMANAL</span>
+            </div>
+
+            <div class="evento-info">
+                <div class="evento-etiquetas">
+                    <span><i class="fa-solid fa-calendar-days"></i> Participación Abierta</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Entrega en La Paz</span>
+                    <span><i class="fa-solid fa-wheat-awn"></i> 100% Artesanal</span>
+                </div>
+
+                <h3>Canasta Matinal: ¡Gánate una <span>Canasta Dulce y Salada</span>!</h3>
+                <p>Regístrate para el sorteo de fin de semana de <strong>Momento Dulce</strong>. El ganador recibirá una canasta con panes artesanales, rollos de canela, croissants y una torta pequeña recién preparada.</p>
+
+                <div class="evento-premios">
+                    <div class="premio-item oro">
+                        <i class="fa-solid fa-award"></i>
+                        <div>
+                            <strong>1er Premio</strong>
+                            <span>Canasta Completa</span>
+                        </div>
+                    </div>
+                    <div class="premio-item plata">
+                        <i class="fa-solid fa-cookie"></i>
+                        <div>
+                            <strong>2do Premio</strong>
+                            <span>Caja de 6 Rollos</span>
+                        </div>
+                    </div>
+                    <div class="premio-item bronce">
+                        <i class="fa-solid fa-mug-saucer"></i>
+                        <div>
+                            <strong>3er Premio</strong>
+                            <span>2 Combos Desayuno</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="form-evento" onsubmit="inscribirSorteo(event)">
+                    <input type="text" id="sorteoNombre" placeholder="Tu Nombre completo" required>
+                    <select id="sorteoPreferencia" required>
+                        <option value="">-- Preferencia de canasta --</option>
+                        <option value="Clásica (Pan + Dulces)">Clásica (Pan + Dulces)</option>
+                        <option value="Mayormente Dulce (Postres & Rollos)">Mayormente Dulce (Postres & Rollos)</option>
+                        <option value="Integral y Semillas">Integral y Semillas</option>
+                    </select>
+                    <select id="sorteoHorario" required>
+                        <option value="">-- Horario de preferencia --</option>
+                        <option value="Mañana (08:00 - 11:00)">Mañana (08:00 - 11:00)</option>
+                        <option value="Tarde (15:30 - 18:30)">Tarde (15:30 - 18:30)</option>
+                    </select>
+                    <button type="submit" class="btn-inscribir-evento">
+                        <i class="fa-brands fa-whatsapp"></i> Registrarme al Sorteo por WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENCARGOS ESPECIALES Y SUSCRIPCIÓN DE PAN -->
+    <section id="pedidos" class="pedidos-especiales">
+        <div class="pedidos-container">
+            <h2 class="titulo"><i class="fa-solid fa-basket-shopping"></i> Encargos y Pedidos Rápidos</h2>
+            <p class="texto">Solicita panes por cantidad, tortas por encargo o entrega recurrente de pan caliente.</p>
+
+            <div class="formulario">
+                <div class="form-group">
+                    <label for="tipoEncargo"><i class="fa-solid fa-bread-slice"></i> Tipo de encargo</label>
+                    <select id="tipoEncargo">
+                        <option value="">-- Seleccionar encargo --</option>
+                        <option>Pan caliente por docena / bolsa</option>
+                        <option>Torta o postres para reunión/cumpleaños</option>
+                        <option>Suscripción semanal de desayuno</option>
+                        <option>Pedido especial personalizado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="detalleCliente"><i class="fa-solid fa-user"></i> Nombre y zona o referencia</label>
+                    <input type="text" id="detalleCliente" placeholder="Ej. Lucía - Sopocachi / San Pedro">
+                </div>
+
+                <div class="form-group">
+                    <label for="presupuestoEncargo"><i class="fa-solid fa-coins"></i> Presupuesto estimado</label>
+                    <select id="presupuestoEncargo">
+                        <option value="">-- Seleccionar monto --</option>
+                        <option>50 Bs.</option>
+                        <option>100 Bs.</option>
+                        <option>180 Bs.</option>
+                        <option>300 Bs.</option>
+                        <option>A cotizar</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn-encargar" onclick="enviarEncargo()"><i class="fa-brands fa-whatsapp"></i> ENVIAR ENCARGO POR WHATSAPP</button>
+                <p id="mensajeEncargo"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPINIONES DE CLIENTES -->
+    <section id="opiniones" class="seccion-opiniones">
+        <div class="section-header">
+            <h2 class="titulo"><i class="fa-solid fa-comments"></i> Opiniones de Nuestros Clientes</h2>
+            <p class="subtitulo">Comparte tu experiencia con nuestros panes y postres del día.</p>
+        </div>
+
+        <div class="opiniones-grid">
+            <div class="opinion-form-card">
+                <h3><i class="fa-solid fa-pen-to-square"></i> Deja tu reseña</h3>
+                <form id="formComentario" onsubmit="agregarComentario(event)">
+                    <div class="form-group">
+                        <label for="nombreUsuario">Tu Nombre</label>
+                        <input type="text" id="nombreUsuario" placeholder="Ej. Fernanda Quispe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="calificacionUsuario">Calificación</label>
+                        <select id="calificacionUsuario">
+                            <option value="5">⭐⭐⭐⭐⭐ (5/5 - Delicioso)</option>
+                            <option value="4">⭐⭐⭐⭐ (4/5 - Muy bueno)</option>
+                            <option value="3">⭐⭐⭐ (3/5 - Bueno)</option>
+                            <option value="2">⭐⭐ (2/5 - Regular)</option>
+                            <option value="1">⭐ (1/5 - Por mejorar)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="textoComentario">Tu opinión</label>
+                        <textarea id="textoComentario" rows="4" placeholder="Cuéntanos qué pan o postre probaste hoy..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-publicar-opinion">
+                        <i class="fa-solid fa-paper-plane"></i> Publicar Opinión
+                    </button>
+                </form>
+            </div>
+
+            <div class="opiniones-lista" id="listaComentarios"></div>
+        </div>
+    </section>
+
+    <!-- EMPRESA Y ORGANIGRAMA ESTRUCTURAL CIRCULAR -->
+    <section id="empresa" class="empresa">
+        <h2 class="titulo"><i class="fa-solid fa-store"></i> ¿Por qué elegir Momento Dulce?</h2>
+        <div class="informacion">
+            <div class="info-card">
+                <i class="fa-solid fa-bullseye"></i>
+                <h2>Objetivo</h2>
+                <p>Elaborar y comercializar panes artesanales, repostería fresca y combos cálidos con ingredientes de calidad, atención cercana y procesos ordenados.</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-eye"></i>
+                <h2>Visión</h2>
+                <p>Consolidarnos como la panadería artesanal preferida por su sabor casero, frescura diaria y experiencia de compra ágil tanto en local como por canales digitales.</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-rocket"></i>
+                <h2>Meta</h2>
+                <p>Ampliar nuestra variedad de productos horneados, fidelizar a los clientes de barrio y fortalecer los pedidos en línea y entregas puntuales.</p>
+            </div>
+        </div>
+
+        <!-- ORGANIGRAMA ESTRUCTURAL CIRCULAR -->
+        <div class="organigrama-container">
+            <h3 class="subtitulo-organigrama"><i class="fa-solid fa-circle-nodes"></i> Organigrama Estructural Circular</h3>
+            <p class="desc-organigrama">Enfoque sistémico y circular: todas las áreas giran en torno al cliente y la calidad del producto. Haz clic en cada sector para ver su rol.</p>
+
+            <button type="button" id="btnToggleOrganigrama" class="btn-mostrar-organigrama" onclick="toggleOrganigrama()">
+                <i class="fa-solid fa-eye-slash"></i> Ocultar organigrama circular
+            </button>
+
+            <div id="organigramaBox" class="organigrama-box">
+                <div class="organigrama-circular-wrapper">
+                    <div class="anillo-circular">
+                        <button type="button" class="nucleo-central" onclick="seleccionarSector('centro')">
+                            <strong>MOMENTO DULCE</strong>
+                            <span>Cliente y Calidad del Horno</span>
+                        </button>
+
+                        <button type="button" class="nodo-circular nodo-1 activo" data-sector="direccion" onclick="seleccionarSector('direccion')">
+                            <span class="nodo-rol">Dirección y Administración</span>
+                            <strong class="nodo-nombre">Ademar</strong>
+                        </button>
+
+                        <button type="button" class="nodo-circular nodo-2" data-sector="horneo" onclick="seleccionarSector('horneo')">
+                            <span class="nodo-rol">Horneo y Producción</span>
+                            <strong class="nodo-nombre">Mauro Dorian</strong>
+                        </button>
+
+                        <button type="button" class="nodo-circular nodo-3" data-sector="pasteleria" onclick="seleccionarSector('pasteleria')">
+                            <span class="nodo-rol">Pastelería y Decoración</span>
+                            <strong class="nodo-nombre">Valeria Mendoza</strong>
+                        </button>
+
+                        <button type="button" class="nodo-circular nodo-4" data-sector="ventas" onclick="seleccionarSector('ventas')">
+                            <span class="nodo-rol">Ventas y E-Commerce</span>
+                            <strong class="nodo-nombre">Diego Quispe</strong>
+                        </button>
+
+                        <button type="button" class="nodo-circular nodo-5" data-sector="logistica" onclick="seleccionarSector('logistica')">
+                            <span class="nodo-rol">Logística y Calidad</span>
+                            <strong class="nodo-nombre">Camila Rojas</strong>
+                        </button>
+                    </div>
+
+                    <div class="detalle-sector-card" id="detalleSectorCard">
+                        <span class="etiqueta-sector" id="sectorBadge">Sector 1 · Dirección y Administración</span>
+                        <h4 id="sectorTitulo">Ademar — Dirección y Administración</h4>
+                        <p id="sectorDescripcion">Coordina la planeación estratégica, el presupuesto, las compras de insumos, el control de costos y la articulación general de la panadería.</p>
+                        <div class="sector-meta">
+                            <span><i class="fa-solid fa-arrows-rotate"></i> <strong>Flujo sistémico:</strong> <span id="sectorFlujo">Define objetivos, asigna recursos y evalúa resultados junto a todas las áreas.</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO, UBICACIÓN Y REDES SOCIALES -->
+    <section id="contacto" class="contacto">
+        <div class="contacto-content">
+            <h2>MOMENTO <span>DULCE</span></h2>
+            <p>Sabores del Horno Cada Día · Panadería y Repostería Artesanal</p>
+            <div class="contacto-info">
+                <p><i class="fa-solid fa-envelope"></i> contacto@momentodulce.bo</p>
+                <p><i class="fa-brands fa-whatsapp"></i> +591 70000000</p>
+                <p><i class="fa-solid fa-location-dot"></i> La Paz, Bolivia</p>
+            </div>
+
+            <div class="mapa-container">
+                <h3><i class="fa-solid fa-map-location-dot"></i> Nuestra Ubicación</h3>
+                <div class="mapa-frame">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.3300197432213!2d-68.12981169999999!3d-16.5094285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f21c9fd6bafed%3A0xa010f1679b9c2d94!2sLecker%20Brot%20Pasteler%C3%ADa!5e0!3m2!1ses!2sbo!4v1797227066773!5m2!1ses!2sbo" width="600" height="450" style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
+                </div>
+            </div>
+
+            <div class="redes-sociales">
+                <h3>Síguenos en nuestras redes</h3>
+                <div class="social-links">
+                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-btn tiktok" title="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn facebook" title="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn instagram" title="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp" title="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Momento Dulce · Sabores del Horno Cada Día — Proyecto Académico de Tópicos de Administración y Teoría de Sistemas.</p>
+    </footer>
+
+    <!-- PANEL LATERAL DEL CARRITO DE COMPRAS -->
+    <div id="carritoOverlay" class="carrito-overlay" onclick="toggleCarrito()"></div>
+    <aside id="panelCarrito" class="panel-carrito">
+        <div class="carrito-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> Tu Canasta (<span id="resumenUnidades">0</span>)</h3>
+            <button type="button" class="btn-cerrar-carrito" onclick="toggleCarrito()">&times;</button>
+        </div>
+
+        <div id="listaCarrito" class="carrito-items">
+            <p class="carrito-vacio">Tu canasta está vacía.</p>
+        </div>
+
+        <div class="carrito-footer">
+            <div class="carrito-cupon">
+                <input type="text" id="inputCupon" placeholder="Código promo (ej. HORNO10)">
+                <button type="button" class="btn-aplicar-cupon" onclick="aplicarCupon()">Aplicar</button>
+            </div>
+            <p id="estadoCupon" class="estado-cupon"></p>
+
+            <div class="carrito-total">
+                <span>Total a pagar:</span>
+                <strong id="totalCarrito">0 Bs.</strong>
+            </div>
+
+            <button type="button" class="btn-seguir" onclick="toggleCarrito()">
+                <i class="fa-solid fa-arrow-left"></i> Seguir eligiendo productos
+            </button>
+            <button type="button" class="btn-vaciar" onclick="vaciarCarrito()">
+                <i class="fa-solid fa-trash"></i> Vaciar Canasta
+            </button>
+            <button type="button" class="btn-finalizar-carrito" onclick="finalizarCompraCarrito()">
+                <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toastNotificacion" class="toast">
+        <i class="fa-solid fa-circle-check"></i> <span id="toastTexto">Agregado a la canasta</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
